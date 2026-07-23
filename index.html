@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>2026 家族旅遊行程</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:#f7f2e8;color:#3a2e20;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.hero{position:relative;height:100svh;min-height:580px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&q=85');background-size:cover;background-position:center 40%;filter:brightness(0.42);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.45) 55%,#f7f2e8 100%);}
+.hero-content{position:relative;z-index:2;padding:0 28px;}
+.hero-badge{display:inline-block;background:rgba(232,200,100,0.22);border:1px solid rgba(232,200,100,0.55);color:#e8c864;font-size:12px;letter-spacing:4px;padding:5px 16px;border-radius:20px;margin-bottom:16px;text-transform:uppercase;}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700;color:#faf6ee;line-height:1.2;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,0.4);}
+.hero-dates{font-size:16px;color:#e8c864;letter-spacing:2px;margin-bottom:28px;}
+.hero-route{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;max-width:420px;margin:0 auto;}
+.hero-route span{font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:#e8c864;flex-shrink:0;}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:2px;animation:bounce 2s infinite;}
+.scroll-arrow{width:16px;height:16px;border-right:1.5px solid rgba(255,255,255,0.35);border-bottom:1.5px solid rgba(255,255,255,0.35);transform:rotate(45deg);margin-top:2px;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(5px)}}
+.nav-pills{position:sticky;top:0;z-index:100;background:rgba(247,242,232,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(180,140,60,0.2);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-pills::-webkit-scrollbar{display:none;}
+.nav-inner{display:inline-flex;gap:6px;padding:10px 18px;min-width:100%;}
+.nav-pill{display:inline-flex;align-items:center;padding:7px 16px;border-radius:20px;font-size:13px;color:rgba(58,46,32,0.5);border:1px solid rgba(180,140,60,0.2);background:transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .2s;font-family:inherit;}
+.nav-pill:hover,.nav-pill.active{background:rgba(180,140,60,0.14);color:#7a5a18;border-color:rgba(180,140,60,0.45);}
+.day-section{background:#f7f2e8;}
+.day-hero{position:relative;height:clamp(300px,52vh,480px);display:flex;align-items:flex-end;overflow:hidden;}
+.day-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.5);transition:transform .7s ease;}
+.day-section:hover .day-hero-img{transform:scale(1.03);}
+.day-hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0.55) 58%,#f7f2e8 100%);}
+.day-hero-content{position:relative;z-index:2;padding:clamp(20px,4vw,36px) clamp(18px,5vw,48px);width:100%;}
+.day-date-badge{display:inline-block;background:rgba(232,200,100,0.2);border:1px solid rgba(232,200,100,0.5);color:#e8c864;font-size:12px;padding:4px 14px;border-radius:20px;letter-spacing:2px;margin-bottom:9px;text-shadow:0 1px 4px rgba(0,0,0,0.4);}
+.day-number{font-size:12px;letter-spacing:4px;color:#e8c864;margin-bottom:4px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,0.4);}
+.day-title{font-family:'Noto Serif TC',serif;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:700;color:#faf6ee;line-height:1.25;margin-bottom:5px;text-shadow:0 2px 14px rgba(0,0,0,0.5);}
+.day-subtitle{font-size:15px;color:rgba(255,255,255,0.58);font-weight:300;letter-spacing:0.5px;text-shadow:0 1px 5px rgba(0,0,0,0.4);}
+.day-subtitle .blue{color:#1a5a9a;font-size:1.18em;font-weight:400;}
+.day-body{background:#f7f2e8;padding:0 clamp(18px,5vw,48px) 60px;}
+.day-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 290px;gap:34px;align-items:start;}
+@media(max-width:700px){.day-inner{grid-template-columns:1fr;gap:0;}.day-map-panel{order:-1;}}
+.timeline{padding-top:32px;}
+.tl-item{display:flex;gap:14px;position:relative;}
+.tl-item:not(:last-child) .tl-connector{position:absolute;left:34px;top:38px;bottom:0;width:1.5px;background:rgba(180,140,60,0.18);}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:66px;flex-shrink:0;padding-top:2px;}
+.tl-time{font-size:11.5px;color:#9a7a38;font-weight:500;white-space:nowrap;text-align:center;line-height:1.3;margin-bottom:7px;}
+.tl-dot{width:11px;height:11px;border-radius:50%;border:2px solid #b89038;background:#f7f2e8;flex-shrink:0;}
+.tl-content{padding:0 0 24px;flex:1;min-width:0;}
+.tl-label{font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:4px;line-height:1.5;}
+.tl-label a{color:#8a6218;text-decoration:none;border-bottom:1px solid rgba(138,98,24,0.28);}
+.tl-label a:hover{border-color:#8a6218;}
+.tl-note{font-size:14px;color:rgba(58,46,32,0.52);line-height:1.75;font-weight:300;}
+.tl-note a{color:#8a6218;text-decoration:none;border-bottom:1px solid rgba(138,98,24,0.25);}
+.tl-tip{margin-top:8px;font-size:14px;color:#7a5a18;background:rgba(180,140,60,0.09);border-left:3px solid rgba(180,140,60,0.35);padding:8px 12px;line-height:1.75;border-radius:0 6px 6px 0;}
+.tl-tip a{color:#8a6218;text-decoration:none;border-bottom:1px solid rgba(138,98,24,0.25);}
+.tl-strong{font-weight:600;color:#8a6218;}
+.tl-sub{font-size:13px;color:rgba(58,46,32,0.45);margin-top:3px;line-height:1.6;}
+.tl-sub a{color:#8a6218;text-decoration:none;border-bottom:1px solid rgba(138,98,24,0.22);}
+.map-card{background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:18px;overflow:hidden;position:sticky;top:62px;margin-top:32px;box-shadow:0 4px 20px rgba(120,90,30,0.07);}
+@media(max-width:700px){.map-card{position:static;margin-top:20px;border-radius:14px;}}
+.map-card-title{padding:12px 18px;font-size:11px;color:rgba(58,46,32,0.4);letter-spacing:2.5px;text-transform:uppercase;border-bottom:1px solid rgba(180,140,60,0.12);background:#f7f2e8;}
+.map-svg{width:100%;display:block;}
+.route-link{display:block;margin:12px 16px 16px;padding:10px 16px;background:rgba(180,140,60,0.1);border:1.5px solid rgba(180,140,60,0.28);border-radius:10px;color:#8a6218;font-size:13px;text-decoration:none;text-align:center;font-weight:500;font-family:inherit;}
+.route-link:hover{background:rgba(180,140,60,0.2);}
+.section-divider{height:1px;background:linear-gradient(to right,transparent,rgba(180,140,60,0.22),transparent);}
+footer{text-align:center;padding:56px 24px 80px;background:#ede8da;border-top:1px solid rgba(180,140,60,0.18);font-size:13px;color:rgba(58,46,32,0.35);letter-spacing:1px;}
+
+.gmap-wrap { position:relative; width:100%; }
+.gmap-wrap iframe { width:100%; height:280px; border:0; border-radius:0; display:block; }
+@media(max-width:700px){ .gmap-wrap iframe { height:240px; } }
+.gmap-overlay-btn {
+  display:block; margin:0 16px 16px;
+  padding:10px 16px;
+  background:rgba(180,140,60,0.1);
+  border:1.5px solid rgba(180,140,60,0.28);
+  border-radius:10px; color:#8a6218;
+  font-size:13px; text-decoration:none;
+  text-align:center; font-weight:500; font-family:inherit;
+}
+.gmap-overlay-btn:hover{ background:rgba(180,140,60,0.2); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">2026 年暑假</div>
+    <h1>家族旅遊<br>行程表</h1>
+    <p class="hero-dates">7月25日 — 7月30日 · 六天五夜</p>
+    <div class="hero-route">
+      <span>台北</span><div class="hero-dot"></div>
+      <span>阿里山</span><div class="hero-dot"></div>
+      <span>日月潭</span><div class="hero-dot"></div>
+      <span>大溪</span><div class="hero-dot"></div>
+      <span>台北</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>向下滑動</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- NAV -->
+<nav class="nav-pills" id="navBar">
+  <div class="nav-inner">
+    <a class="nav-pill" href="#checklist">📋 攜帶清單</a>
+    <a class="nav-pill" href="#day1">Day 1 · 台北→阿里山</a>
+    <a class="nav-pill" href="#day2">Day 2 · 阿里山園區</a>
+    <a class="nav-pill" href="#day3">Day 3 · 前往日月潭</a>
+    <a class="nav-pill" href="#day4">Day 4 · 日月潭</a>
+    <a class="nav-pill" href="#day5">Day 5 · 大溪威斯汀</a>
+    <a class="nav-pill" href="#day6">Day 6 · 返回台北</a>
+  </div>
+</nav>
+
+<!-- ═══ CHECKLIST ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="checklist">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1400&q=85');background-position:center 50%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <p class="day-number">出發前</p>
+      <h2 class="day-title">攜帶清單</h2>
+      <p class="day-subtitle"><span class="blue">行李打包前確認一下 🧳</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div style="max-width:860px;margin:0 auto;padding-top:36px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">☂️</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">雨傘</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">山區天氣多變，午後雷陣雨常見</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🦟</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">防蚊液</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">步道、湖邊蚊蟲較多</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🧢</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">帽子</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">遮陽防曬，戶外行程必備</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🧥</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">長袖或外套</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">看日出或山上清晨依然會冷，務必準備</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🪥</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">盥洗用具</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">牙刷、牙膏、洗面乳、梳子、刮鬍刀、浴帽等</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🪪</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">證件</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">身分證／護照，住房 check-in 可能需要</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🩱</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">泳衣、泳帽、拖鞋</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">Day 4 及 Day 5 威斯汀泳池都會用到</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">💊</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">常用備藥</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">暈車藥、感冒藥、腸胃藥、OK繃等</p>
+          </div>
+        </div>
+
+        <div style="background:#faf6ee;border:1.5px solid rgba(180,140,60,0.22);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">🫙</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#2a1e10;margin-bottom:3px;">水壺</p>
+            <p style="font-size:13px;color:rgba(58,46,32,0.5);line-height:1.6;">步道行程多，隨時補充水分</p>
+          </div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(180,140,60,0.15),rgba(126,200,227,0.15));border:1.5px solid rgba(26,90,154,0.3);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">😊</span>
+          <div>
+            <p style="font-size:17px;font-weight:500;color:#1a5a9a;margin-bottom:3px;">快樂的心</p>
+            <p style="font-size:13px;color:rgba(26,90,154,0.7);line-height:1.6;">最重要的行李，千萬別忘記帶！🎉</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 1 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day1">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&q=85');background-position:center 50%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月25日（六）</div>
+      <p class="day-number">DAY 1</p>
+      <h2 class="day-title">台北 → 阿里山</h2>
+      <p class="day-subtitle"><span class="blue">上山避暑，享受森林浴 🥰</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">09:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">台北出發</p>
+              <p class="tl-sub">上車地點：長安東路一段43巷巷口</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">途中</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/G6gssMGsjeU86GHR8" target="_blank">湖口休息站</a></p>
+              <p class="tl-note">中途休息、上廁所</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://maps.app.goo.gl/tgz6hVJ9SmJ15nLM7" target="_blank">綠野珍餐館</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">15:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/77nzG5nYXrDGjoUu9" target="_blank">二延平步道</a> 休息觀景</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">16:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/azyBWBLWxepDBocX8" target="_blank">阿里山旅客中心</a> → 換乘賓館接駁車 Check-in</p>
+              <div class="tl-tip">1~2人先至阿里山火車站購買隔日日出火車票（阿里山站 → 祝山站）<br>接駁車於每小時 <span class="tl-strong">20 & 50分</span>發車<br>check-in 時提醒櫃檯隔日有日出行程需要接駁車</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">17:00<br>—19:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">阿里山賓館飯店內晚餐</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">今日路線</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=23.514800,120.810300&z=15&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://www.google.com/maps/dir/10491%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%AD%A3%E7%BE%A9%E9%87%8C%E9%95%B7%E5%AE%89%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B543%E5%B7%B7/Starbucks%E6%98%9F%E5%B7%B4%E5%85%8B+%E6%B9%96%E5%8F%A3%E4%BC%91%E6%81%AF%E7%AB%99/%E7%B6%A0%E9%87%8E%E7%8F%8D%E9%A4%90%E9%A4%A8/%E4%BA%8C%E5%BB%B6%E5%B9%B3%E6%AD%A5%E9%81%93/%E9%98%BF%E9%87%8C%E5%B1%B1%E6%97%85%E5%AE%A2%E6%9C%8D%E5%8B%99%E4%B8%AD%E5%BF%83" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 2 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day2">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1675990275056-8012982fb446?w=1400&q=85');background-position:center 50%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月26日（日）</div>
+      <p class="day-number">DAY 2</p>
+      <h2 class="day-title">阿里山園區</h2>
+      <p class="day-subtitle"><span class="blue">今天吸收芬多精 🌲🌱</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">03:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">搭接駁車至 <a href="https://maps.app.goo.gl/kLchNWrEcEiPNMJz7" target="_blank">阿里山火車站</a> → 祝山看日出 🌅</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">06:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">回飯店休息 ＋ 早餐</p>
+              <p class="tl-note">飯店早餐時間：6:30 – 9:30</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">09:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/nP1yJJ5gtNji1XK78" target="_blank">巨木群棧道</a> 附近散步（或睡回籠覺 😴）</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://maps.app.goo.gl/xnNM5bpxDZ2aSqJX7" target="_blank">山賓餐廳</a></p>
+              <p class="tl-sub">1~2人利用空檔至旅客中心購買觀星票</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">14:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">搭乘阿里山小火車</p>
+              <p class="tl-note">14:15 發車：<a href="https://maps.app.goo.gl/kLchNWrEcEiPNMJz7" target="_blank">阿里山站</a> → <a href="https://maps.app.goo.gl/RAppzwDXmwgoewwf9" target="_blank">沼平站</a></p>
+              <div class="tl-tip"><a href="https://afrch.forest.gov.tw/?fid=9898" target="_blank">網路訂票</a>：乘車日前14日至前1日開放</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">下午</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">輕鬆步道巡禮</p>
+              <p class="tl-note">沼平站 → <a href="https://maps.app.goo.gl/cbXtpVzp3o69figh7" target="_blank">姊妹潭</a> → <a href="https://maps.app.goo.gl/cbXtpVzp3o69figh7" target="_blank">三兄弟四姊妹</a> → 金豬報喜 → 28號巨木 → <a href="https://maps.app.goo.gl/bqgG8NvrC3QQMsk27" target="_blank">受鎮宮</a> → 賓館</p>
+              <div class="tl-tip">沼平站出發多為<span class="tl-strong">平緩路段或下坡</span>，長輩友善 ✓</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">16:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">賓館觀景台 — <a href="https://maps.app.goo.gl/Le4XkNaVWcp8WdWa8" target="_blank">50年代咖啡廳</a></p>
+              <div class="tl-tip">可在賓館陽台看雲海、喝茶 ☕</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">17:00<br>—19:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">飯店內晚餐</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">19:00<br>—21:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">觀星 ✨</p>
+              <p class="tl-note">搭乘園遊車：阿里山賓館 → <a href="https://maps.app.goo.gl/Le4XkNaVWcp8WdWa8" target="_blank">小笠原觀景台</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">阿里山景點分布</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=23.514757,120.804286&z=15&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://www.google.com/maps?q=23.514757,120.804286" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 3 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day3">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=85');background-position:center 45%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月27日（一）</div>
+      <p class="day-number">DAY 3</p>
+      <h2 class="day-title">阿里山 → 日月潭</h2>
+      <p class="day-subtitle"><span class="blue">最美橫貫公路喔 🏔️</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">08:00<br>—09:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">早餐 ＋ 退房 ＋ 接駁車至旅客中心</p><p class="tl-note">飯店早餐時間 6:30 – 9:30</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">09:45</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/Wk4bX2xupokNaqwK7" target="_blank">阿里山旅客服務中心</a> 搭遊覽車出發</p>
+              <p class="tl-note">準時出發，避開山區午後易起霧的時段</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">10:30<br>—10:50</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/SzL9GYTztucRHzB7A" target="_blank">塔塔加旅客服務中心</a>（海拔 2,610m）</p>
+              <div class="tl-tip">台灣公路最高點之一。長輩可在平坦觀景台遠眺玉山主峰，空氣極其清新，不用爬山享受大景。有乾淨廁所。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://maps.app.goo.gl/2nQq5jKsRVJup3nN9" target="_blank">山頂玻璃屋私房菜</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">15:00<br>—16:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/k63pb3P9KDNcTNMC8" target="_blank">喝喝茶</a> 吃冰逛逛</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">16:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/6gwiUihhKNHofwq38" target="_blank">漢來日月行館</a> Check-in</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">19:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">日月行館內 日月軒中餐廳 晚餐</p>
+              <div class="tl-tip">晚餐後若有體力，青少年可步行至 <a href="https://maps.app.goo.gl/KMzXagCfEmSPZxAb9" target="_blank">涵碧步道</a> 或水社碼頭走走</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">今日路線</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=23.863491,120.908982&z=10&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://www.google.com/maps/dir/%E9%98%BF%E9%87%8C%E5%B1%B1%E6%97%85%E5%AE%A2%E6%9C%8D%E5%8B%99%E4%B8%AD%E5%BF%83/%E5%A1%94%E5%A1%94%E5%8A%A0%E6%97%85%E5%AE%A2%E6%9C%8D%E5%8B%99%E4%B8%AD%E5%BF%83/%E5%B1%B1%E9%A0%82%E7%8E%BB%E7%92%83%E5%B1%8B%E7%A7%81%E6%88%BF%E8%8F%9C/%E5%96%9D%E5%96%9D%E8%8C%B6/%E6%BC%A2%E4%BE%86%E6%97%A5%E6%9C%88%E8%A1%8C%E9%A4%A8" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 4 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day4">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1719340198760-434a1763b3ac?w=1400&q=85');background-position:center 45%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月28日（二）</div>
+      <p class="day-number">DAY 4</p>
+      <h2 class="day-title">日月潭</h2>
+      <p class="day-subtitle"><span class="blue">今天是運動天！大家加油 🤭</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">07:00<br>—10:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">飯店自助吧早餐</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">10:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">騎腳踏車環湖 🚲</p>
+              <p class="tl-note"><a href="https://theme.sunmoonlake.gov.tw/ComeBikeDay/FullPage.aspx?a=323&l=1" target="_blank">環湖路線參考</a> · <a href="https://maps.app.goo.gl/qYoznMVqDiKFM2u78" target="_blank">Google Map 路線</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:00<br>—14:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://maps.app.goo.gl/oiPjeUZ7Ug4r2sUt9" target="_blank">麓司岸餐坊</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">14:30<br>—17:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">飯店休息 · 無邊際泳池拍照戲水</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">19:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">日月行館內 四季西餐廳 半自助晚餐</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">晚上</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/4NwNsqQYfm3ExpHT8" target="_blank">金龍山步道</a> 夜遊 🌙</p>
+              <p class="tl-note">司機接送，賞夜景</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">日月潭環湖路線</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=23.883600,120.913400&z=14&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://maps.app.goo.gl/qYoznMVqDiKFM2u78" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 5 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day5">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1400&q=85');background-position:center 50%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月29日（三）</div>
+      <p class="day-number">DAY 5</p>
+      <h2 class="day-title">日月潭 → 大溪威斯汀</h2>
+      <p class="day-subtitle"><span class="blue">奢華度假 oh ya 🌴</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">07:00<br>—09:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">飯店自助吧早餐</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">09:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">退房 ＋ 上車北返</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">11:00<br>—12:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/hxewN3QhPwYF6Qcp6" target="_blank">功維敘隧道</a> 散步</p>
+              <p class="tl-note">百年歷史的七彩霓虹隧道</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:30<br>—14:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://maps.app.goo.gl/uDdyTzfUMWKT47WX8" target="_blank">棗莊古藝庭膳房</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">15:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/BNRutvnzUkSUHU1D7" target="_blank">大溪威斯汀</a> Check-in</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">16:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">飯店設施時間</p>
+              <div class="tl-tip"><span class="tl-strong">青少年：</span>戶外泳池、Happy Hour 派對<br><span class="tl-strong">長輩：</span>南洋風棕櫚樹下乘涼、散步</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">18:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">飯店自助餐</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">今日路線</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=24.882536,121.326217&z=15&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://www.google.com/maps/dir/%E6%BC%A2%E4%BE%86%E6%97%A5%E6%9C%88%E8%A1%8C%E9%A4%A8/%E5%8A%9F%E7%B6%AD%E6%95%98%E9%9A%A7%E9%81%93/%E6%A3%97%E8%8E%8A%E5%8F%A4%E8%97%9D%E5%BA%AD%E8%86%B3%E5%9D%8A/%E5%A4%A7%E6%BA%AA%E5%A8%81%E6%96%AF%E6%B1%80" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DAY 6 ═══ -->
+<div class="section-divider"></div>
+<section class="day-section" id="day6">
+  <div class="day-hero">
+    <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1558697049-a7c3a41d18f5?w=1400&q=85');background-position:center 50%;"></div>
+    <div class="day-hero-grad"></div>
+    <div class="day-hero-content">
+      <div class="day-date-badge">7月30日（四）</div>
+      <p class="day-number">DAY 6</p>
+      <h2 class="day-title">大溪 → 台北</h2>
+      <p class="day-subtitle"><span class="blue">溫馨散會，平安回家 🎉</span></p>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="day-inner">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">09:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">慢享飯店早餐後退房</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">10:30</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://www.google.com/maps/place/%E5%A4%A7%E6%BA%AA%E8%80%81%E8%A1%97/@24.8851886,121.2849364,17z" target="_blank">大溪老街</a> 或 <a href="https://www.google.com/maps/place/%E5%A3%B9%E8%99%9F%E9%A4%A8-%E5%A4%A7%E6%BA%AA%E6%9C%A8%E8%97%9D%E7%94%9F%E6%85%8B%E5%8D%9A%E7%89%A9%E9%A4%A8/@24.8833171,121.285433,17z" target="_blank">大溪木藝生態博物館</a></p>
+              <p class="tl-note">根據氣候情況自由選擇</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">12:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label">午餐 — <a href="https://www.google.com/maps/place/%E6%98%A5%E8%8D%89%E8%88%92%E9%A1%98/@24.8863505,121.2886788,18z" target="_blank">春草舒願</a></p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-connector"></div>
+            <div class="tl-left"><span class="tl-time">14:00<br>—15:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <p class="tl-label"><a href="https://maps.app.goo.gl/9o1DF1ch4iG4vGJu9" target="_blank">石板古道</a> 或 <a href="https://maps.app.goo.gl/v7LFUxP2yf4qETKQA" target="_blank">大溪歷史館</a> 散步</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><span class="tl-time">15:00</span><div class="tl-dot"></div></div>
+            <div class="tl-content"><p class="tl-label">啟程返回台北，溫馨散會 🎉</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-map-panel">
+        <div class="map-card">
+          <p class="map-card-title">大溪景點 → 北上台北</p>
+          
+          <div class="gmap-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=24.885186,121.287478&z=15&output=embed&hl=zh-TW"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a class="gmap-overlay-btn" href="https://www.google.com/maps?q=24.971531,121.313112" target="_blank">在 Google 地圖中開啟路線 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:28px;margin-bottom:14px;">🏔️</div>
+  2026 家族旅遊 · 7月25日 — 7月30日<br>
+  阿里山 · 日月潭 · 大溪威斯汀
+</footer>
+
+<script>
+const pills = document.querySelectorAll('.nav-pill');
+const dayIds = ['checklist','day1','day2','day3','day4','day5','day6'];
+function updateNav(){
+  let cur=-1;
+  dayIds.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*0.5)cur=i;});
+  pills.forEach((p,i)=>p.classList.toggle('active',i===cur));
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+updateNav();
+</script>
+</body>
+</html>
